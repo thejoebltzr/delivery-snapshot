@@ -1,0 +1,28 @@
+{
+  "name": "delivery-snapshot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A weekly delivery snapshot for Slack: metrics from Linear and GitHub calculated in code, a short summary written by Claude.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "demo": "tsx demo/run.ts",
+    "report": "tsx src/cli.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "~1.13.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^3.2.0"
+  },
+  "packageManager": "pnpm@11.17.0",
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,32 @@
+name: weekly delivery snapshot
+
+on:
+  schedule:
+    - cron: "0 8 * * 5" # Fridays 08:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  report:
+    # Off until you set the repository variable REPORT_ENABLED to "true", so forks don't fail every Friday.
+    if: ${{ vars.REPORT_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm report
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          LINEAR_API_KEY: ${{ secrets.LINEAR_API_KEY }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          GITHUB_TOKEN: ${{ secrets.REPORT_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
+          REPORT_REPO: ${{ vars.REPORT_REPO }}
+          LINEAR_TEAM_KEY: ${{ vars.LINEAR_TEAM_KEY }}
